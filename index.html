@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2일차 JS DOM 연습</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 32px;
+            max-width: 520px;
+        }
+        input{
+            padding: 8px 12px;
+            width: 280px;
+        }
+        button{
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+        #addBtn{
+            background: #cdeb25;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        ul{
+            margin-top: 20px;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <h2>내가 만든 메모장</h2>
+
+    <input id="reqInput" type="text" placeholder="입력하세요.">
+    <button id="addBtn" type="button">추가하기</button>
+    <button id = "deleteBtn" type="button">삭제</button>
+    <ul id="list"></ul>
+
+    <script>
+        // HTML 요소 찾기 (DOM 잡기)
+        const input = document.querySelector("#reqInput");
+        const addBtn = document.querySelector("#addBtn");
+        const deleteBtn = document.querySelector("#deleteBtn");
+        const list = document.querySelector("#list");
+
+        console.log("0.페이지 열림 - Js 준비 완료");
+
+        //버튼 클릭 시 실행 (출발점!)
+        addBtn.addEventListener("click", ()=> {
+            const value = input.value.trim();
+            console.log("1.버튼 눌림 / 입력값:", value)
+
+            // 빈 칸이면 멈추기
+            if(!value) {
+                alert("내용을 입력하세요!");
+                console.log("중단: 빈 칸이었음");
+                return;
+            }
+            console.log("2.빈 값 검사 통과");
+
+            // 화면에 새 <li> 만들어 붙이기
+            const li = document.createElement("li");
+            li.textContent ="[요청] " + value + " ";
+            const rowDeleteBtn = document.createElement("button");
+            rowDeleteBtn.textContent = "삭제";
+            rowDeleteBtn.addEventListener("click", ()=> {
+                li.remove();
+                console.log("해당 항목 삭제 완료!")
+            });
+            li.appendChild(rowDeleteBtn);
+            list.appendChild(li);
+            // 입력칸 비우기
+            input.value="";
+            console.log("3. 화면에 추가 완료!");
+        });
+        // 삭제 버튼 클릭 시: 맨 마지막 줄 1개 지우기
+            deleteBtn.addEventListener("click", ()=> {
+                if(list.lastElementChild){
+                    list.lastElementChild.remove();
+                    console.log("마지막 항목 삭제 완료!");
+                } else {
+                    alert("삭제할 내용이 없습니다!")
+                }
+            });
+    </script>
+</body>
+</html>
